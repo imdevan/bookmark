@@ -536,7 +536,8 @@ func escapeShellArg(arg string, shellType string) string {
 	default: // bash, zsh, sh
 		// Inner arguments use double quotes because the whole command is later
 		// wrapped in single quotes by the alias formatter. Escape characters that
-		// remain special inside double quotes.
+		// remain special inside double quotes, but leave `$` alone so stored
+		// paths like "$HOME/foo" expand when the alias runs.
 		escaped := posixDoubleQuoteEscaper.Replace(arg)
 		return fmt.Sprintf("\"%s\"", escaped)
 	}
@@ -545,7 +546,6 @@ func escapeShellArg(arg string, shellType string) string {
 var posixDoubleQuoteEscaper = strings.NewReplacer(
 	"\\", "\\\\",
 	"\"", "\\\"",
-	"$", "\\$",
 	"`", "\\`",
 )
 

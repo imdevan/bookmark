@@ -56,13 +56,13 @@ func TestManager_BuildNavigationCommand_WithQuotes(t *testing.T) {
 			want: "cd \"/home/user/project\" && tmux rename-window \"tmux'win\" && nvim \"some'file.txt\"",
 		},
 		{
-			name:  "bash double quote, dollar and backslash in path",
+			name:  "bash double quote and backslash in path, dollar expands",
 			shell: "bash",
 			bookmark: domain.Bookmark{
 				Alias: "test",
 				Path:  `/home/user/a"b$c\d`,
 			},
-			want: `cd "/home/user/a\"b\$c\\d"`,
+			want: `cd "/home/user/a\"b$c\\d"`,
 		},
 	}
 
